@@ -13,6 +13,10 @@ def save():
     file.write_text("\n".join(songs), encoding="utf-8")
     show()
 
+    print(f"\nMy Playlist ({len(songs)} songs):")
+    for i, song in enumerate(songs, 1):
+        print(f"{i}. {song}")
+
 
 def add():
     song = entry.get().strip()
@@ -20,6 +24,7 @@ def add():
     if song and song.lower() not in [s.lower() for s in songs]:
         songs.append(song)
         entry.delete(0, "end")
+        print("\nSong added:", song)
         save()
         status.configure(text="Song added!")
     else:
@@ -28,18 +33,21 @@ def add():
 
 def remove(song):
     songs.remove(song)
+    print("\nSong removed:", song)
     save()
     status.configure(text="Song removed!")
 
 
 def shuffle():
     random.shuffle(songs)
+    print("\nPlaylist shuffled!")
     save()
     status.configure(text="Playlist shuffled!")
 
 
 def sort():
     songs.sort(key=str.lower)
+    print("\nPlaylist sorted A-Z!")
     save()
     status.configure(text="Playlist sorted!")
 
@@ -77,6 +85,10 @@ def popup(title, message):
 def longest():
     if songs:
         song = max(songs, key=len)
+
+        print("\nLongest title:", song)
+        print("Characters:", len(song))
+
         popup("Longest Title", f"{song}\n{len(song)} characters")
     else:
         popup("Empty Playlist", "Add some songs first!")
